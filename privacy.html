@@ -22,7 +22,7 @@
         <article class="wrap narrow">
 <h1>Privacy</h1>
 <p class="purpose">What Opsynth™ keeps on your computer, what it sends over the network, and to whom.</p>
-<p class="updated">Last updated: 2 December 2026</p>
+<p class="updated">Last updated: 5 December 2026</p>
 <p>Opsynth is a Windows desktop app made by an individual developer in the United Kingdom, known on GitHub as BrotherBrown0o0 ("the developer"). This policy covers the app and its website.</p>
 <h2>In short</h2>
 <ul>
@@ -37,7 +37,7 @@
 <div class="table"><table>
 <thead><tr><th>Where</th><th>What</th></tr></thead>
 <tbody>
-<tr><td><code>~/.opsynth</code> (for example <code>C:\Users\you\.opsynth</code>)</td><td>your projects and settings, what scans read and the estate they found, your sessions with agents, your saved sign-ins (encrypted), and copies of wikis you add</td></tr>
+<tr><td><code>~/.opsynth</code> (for example <code>C:\Users\you\.opsynth</code>)</td><td>your projects and settings, what scans read and the estate they found, your sessions with agents, what threads remember (Opsynth Brain), Plan threads' canvases and Learn threads' scenes, Review threads' reviews, the folders estate threads work in, your multi-threads, screenshots from Test threads, your saved sign-ins (encrypted), and copies of wikis you add</td></tr>
 <tr><td>The Electron profile (<code>%APPDATA%\opsynth-desktop</code>)</td><td>the window's remembered settings, and the key Windows uses to unlock your saved sign-ins</td></tr>
 </tbody></table></div>
 <p>Settings → Your data shows the first folder and opens it.</p>
@@ -54,13 +54,13 @@
 <h2>What goes over the network</h2>
 <p>Opsynth connects only to:</p>
 <ul>
-<li><strong>Services you connect</strong>: GitHub, GitLab, Confluence, Cloudflare, Google Cloud and Search Console. It reads from them to build your estate, your tickets and your pull requests. It writes to GitHub or GitLab only when you ask it to, for example to move a ticket or push a branch.</li>
+<li><strong>Services you connect</strong>: GitHub, GitLab, Confluence, Cloudflare, Google Cloud and Search Console. It reads from them to build your estate, your tickets and your pull requests. It writes to GitHub or GitLab only when you ask it to, for example to move a ticket, push a branch or post a review.</li>
 <li><strong>Your Git remotes</strong>, when you clone, fetch, pull or push.</li>
 <li><strong>GitHub, for updates</strong>: the app checks the public releases repository (<a href="https://github.com/opsynth-app/opsynth-releases">opsynth-app/opsynth-releases</a>) shortly after it starts and every two hours, and downloads new builds from there. The check sends nothing about you or your estate. GitHub handles these requests under its own privacy statement.</li>
 </ul>
 <p>The browser tab in a session loads the pages you or an agent open. Links you click open in your own browser.</p>
 <h2>AI agents</h2>
-<p>Agents are optional. Every feature works with no agent connected.</p>
+<p>Agents are optional. Every feature except threads works with no agent connected.</p>
 <p>When you connect one, Opsynth runs it on your computer as a separate program:</p>
 <div class="table"><table>
 <thead><tr><th>Agent</th><th>Provider</th><th>Login it uses</th></tr></thead>
@@ -70,8 +70,35 @@
 <tr><td>Gemini CLI, if installed</td><td>Google</td><td>your own Gemini login</td></tr>
 <tr><td>Codex, if installed</td><td>OpenAI</td><td>your own OpenAI login</td></tr>
 </tbody></table></div>
-<p>An agent works in the project folder you start it in, and can read the estate map and your notes. What it reads, and what you send it, goes to its provider under that provider's terms and privacy policy. The developer never sees it.</p>
+<p>An agent works in the project folder you start it in (an estate thread: a folder of its own, below), and can read the estate map and your notes. What it reads, and what you send it, goes to its provider under that provider's terms and privacy policy. The developer never sees it.</p>
 <p>Importing chats reads Claude Code sessions saved on your computer, or a claude.ai export file you choose. Imported chats are kept with your other sessions in <code>~/.opsynth</code>.</p>
+<h2>Opsynth Brain</h2>
+<p>Opsynth Brain is what threads remember: the decisions, facts, conventions, findings and handoffs that threads write, and the decisions Opsynth imports from your repos' ADRs and plans when you ask. Each entry names the files, commits and estate items it rests on, by their paths and fingerprints, not their contents. It is kept in <code>~/.opsynth/brain</code>, one file for your estate and one for each repo.</p>
+<p>Before an entry is saved, yours too, secret-looking values in it are masked with the same rules the scanner uses.</p>
+<p>Opsynth sends the brain nowhere. When a thread reads an entry, the entry goes to that agent's provider, like anything else the agent reads.</p>
+<p>Settings → Your data → Brain shows, edits and deletes every entry. "Forget everything" there deletes it all, and so does deleting <code>~/.opsynth</code>.</p>
+<h2>Multi-threads</h2>
+<p>A multi-thread runs threads in stages for one goal. Each run is kept in <code>~/.opsynth/runs</code>, one file per run: its title and goal (what you typed, or the ticket's title and link), its stages (its template's, or the layout you edited), how far it got, when you approved each gate, which threads it started and the ids of the brain entries they handed on. The conversations stay in the threads, as before. Your own templates are kept with your settings in <code>~/.opsynth/workspace.json</code>.</p>
+<p>Opsynth sends runs nowhere. Deleting a multi-thread deletes its file and its threads; deleting <code>~/.opsynth</code> deletes them all.</p>
+<h2>Plan threads</h2>
+<p>A Plan thread's canvas is kept in <code>~/.opsynth/brain/canvases</code>, one file per thread, with the plan's brain entry: its boxes, arrows and labels, and the estate items and repo files they name, by their ids and paths. It starts from a copy of your estate map; nothing on it is written to the estate. Text on it, yours too, is masked like a brain entry.</p>
+<p>Opsynth sends canvases nowhere. When the agent reads the canvas, what it reads goes to that agent's provider, like anything else the agent reads. "Save as note" writes the plan into your docs folder only when you click it.</p>
+<p>Deleting the thread deletes its canvas, unless the plan's brain entry keeps it. Forgetting a repo or everything in Settings → Your data → Brain deletes its canvases, and so does deleting <code>~/.opsynth</code>.</p>
+<h2>Learn threads</h2>
+<p>A Learn thread explains with animated scenes. Each scene is kept in <code>~/.opsynth/brain/scenes</code>, one file per scene, with its brain entry: its code, the animation that plays (so it plays after a restart and offline), a newer try that doesn't play yet, and the repo files and estate items it draws, by their paths and ids. A scene with a secret-looking value in its title or code isn't saved.</p>
+<p>A scene's code runs once, on your computer, in a hidden window of its own that can't reach the network, your files or the Opsynth window. Opsynth sends scenes nowhere. When the agent reads a scene, or the API and your estate as scenes draw it, what it reads goes to that agent's provider, like anything else the agent reads.</p>
+<p>Deleting the thread deletes its scenes, unless their brain entry keeps them. Deleting the entry, forgetting a repo or everything in Settings → Your data → Brain deletes its scenes, and so does deleting <code>~/.opsynth</code>.</p>
+<h2>Test threads</h2>
+<p>A Test thread starts your app with its own start command (its <code>dev</code> or <code>start</code> script; a Docker Compose app waits until you press Run) and shows it in a preview beside the conversation. The app runs on your computer.</p>
+<p>Each Test thread's preview is a private browser of its own, kept in memory: it can't see what you signed in to in the browser tab, in another thread or in your own browser, and it forgets its own sign-ins when Opsynth quits. It refuses downloads, the camera, the microphone, your location, notifications, the clipboard, sign-in prompts, pop-up dialogs and new windows, and it opens nothing outside Opsynth.</p>
+<p>The agent's preview tools reach only that thread's preview, and only while it shows the app on this computer or an address you typed into it yourself. They never read the values of password, card or one-time-code fields, never type into them, and draw them as dots in every screenshot.</p>
+<p>Screenshots stay on your computer: the ones you send with your marks in <code>~/.opsynth/shots</code>, deleted with their thread, and a finding's screenshot in <code>~/.opsynth/brain/media</code>, deleted with the finding. A screenshot goes to the agent's provider when you send it, or when the agent takes one with its tools, like anything else the agent reads.</p>
+<h2>Review threads</h2>
+<p>A Review thread reads a branch's changes, its uncommitted edits included, or a pull request's, with Git on your computer. A pull request that isn't checked out is fetched from your remote into a ref of its own in your repo, <code>refs/opsynth/review/&lt;thread id&gt;</code>; your working folder and branch are left as they are. While a thread reviews such a pull request, it asks you before every shell command.</p>
+<p>Each review is kept in <code>~/.opsynth/reviews</code>, one file per thread: the refs and commits it compares, the pull request it belongs to, and where each finding is pinned, by file path, line number and a hash of that line, never the code itself. The findings are brain entries, masked like any other. Deleting the thread deletes its review file and the fetched ref; its findings stay in the brain until you delete them.</p>
+<p>To check what a post would do, Opsynth reads the pull request's head and changes from GitHub or GitLab. It posts to the pull request only when you click <strong>Post</strong> and confirm: one review from your account, with the findings as line comments, and your approval only if you approved in Opsynth and aren't the pull request's author. The agent's own "changes needed" is never posted. A <code>@name</code> in a finding is posted as code, so it notifies no one, and an image is posted as a link. What is posted is public to whoever can see the pull request.</p>
+<h2>Estate threads</h2>
+<p>A thread on your whole estate, started from Your estate's Threads tab, isn't in any repo. It works in an empty folder of its own, <code>~/.opsynth/threads/estate/&lt;thread id&gt;</code>, reads the estate map, and writes to the brain's estate file. A file it writes there isn't in your docs; "Save as note" is how a plan gets there. Deleting the thread deletes its folder and what is in it.</p>
 <h2>Reporting a problem</h2>
 <p>Opsynth doesn't send crash reports. If you press "Report this problem", Opsynth opens a new issue on GitHub in your browser, filled in with the error, the Opsynth version and your operating system. Your user folder is taken out of any paths in it. Nothing is sent until you check the text and submit it yourself. Issues on GitHub are public.</p>
 <h2>Deleting your data</h2>

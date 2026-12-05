@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Opsynth – Your whole estate, in one place</title>
-    <meta name="description" content="Repos, clouds, notes and tickets on one map, with AI agents that know how it all fits together. A desktop app for Windows.">
+    <meta name="description" content="Repos, clouds, notes and tickets on one map, with AI agents that know how it all fits together. A desktop app for Windows and Linux.">
     <link rel="icon" href="img/icon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,21 +37,55 @@
 
             <section class="feature with-shot" aria-labelledby="estate">
                 <div>
-                    <h2 id="estate">A map built from your own repos</h2>
-                    <p>Opsynth scans the files Git tracks in your repos, and the services you connect: Cloudflare, Google Cloud and Search Console. Each repo sits beside the providers it uses. Open one to see what's inside it and what it connects to.</p>
-                    <p>Every connection only reads. Scans never read ignored files such as <code>.env</code>, and never keep secret values.</p>
+                    <h2 id="estate">Your estate, as bubbles you open</h2>
+                    <p>Your repos, clouds and machines sit on one map, built from the files Git tracks and the services you connect, such as Cloudflare and Google Cloud. Double-click a repo's name to go inside: its map, code, tickets, pull requests, docs and threads. A bubble that needs you gets a ring.</p>
+                    <p>Scans only read. They skip ignored files such as <code>.env</code>, and never keep secret values. GitHub and GitLab are written to only when you ask, such as to push a branch or post a review.</p>
                 </div>
                 <figure class="shot">
                     <img src="img/estate-open.png" alt="The estate map with the GitHub bubble open: a card lists its services, and the repos connected to it are highlighted." width="2561" height="1518" loading="lazy">
                 </figure>
             </section>
 
-            <section class="feature narrow" aria-labelledby="agents">
+            <section class="feature" aria-labelledby="threads">
+                <div class="narrow">
+                    <h2 id="threads">Threads, each made for its work</h2>
+                    <p>A thread is an agent at work on a repo, or on your whole estate. Its type sets what it does and the layout it opens in.</p>
+                    <ul class="types">
+                        <li><strong>Plan</strong> draws the plan with you, on a canvas of your repo's map.</li>
+                        <li><strong>Build</strong> changes the code and checks each step.</li>
+                        <li><strong>Test</strong> starts your app in a private preview and tries it like a user. Mark up the page to show it what you mean, and open Terminal for the app's output.</li>
+                        <li><strong>Review</strong> reads the changes with its findings pinned to their lines, and posts to the pull request only after you confirm.</li>
+                        <li><strong>Learn</strong> explains your estate with short animated scenes.</li>
+                        <li><strong>Operate</strong> looks at your clouds and hosts, and asks before changing anything.</li>
+                    </ul>
+                    <p>Works with Claude Code through your own Claude login, and with Kiro CLI, Gemini CLI and Codex if you have them.</p>
+                </div>
+                <div class="shots">
+                    <figure class="shot">
+                        <img src="img/v3-threads.png" alt="A Test thread in Opsynth: a demo shop running full size in the preview, a box drawn round its basket link with the note &quot;Show the total here&quot;, and the conversation in a narrow column beside it." width="2561" height="1518" loading="lazy">
+                    </figure>
+                    <figure class="shot">
+                        <img src="img/v3-plan-canvas.png" alt="A Plan thread beside its conversation: on the canvas, the repo and the services it uses drawn solid, and the planned worker, webhook and status page with their arrows dashed." width="2561" height="1518" loading="lazy">
+                    </figure>
+                </div>
+            </section>
+
+            <section class="feature" aria-labelledby="multi-threads">
+                <div class="narrow">
+                    <h2 id="multi-threads">Multi-threads: threads in stages</h2>
+                    <p>For one goal, run several threads in stages. Pick a template such as New feature, or use Draft with Claude for stages that fit your goal. Edit them on the stage graph, then start and follow each stage there.</p>
+                    <p>You approve at gates and at the end. When Test or Review finds a problem, a Build thread fixes it and the checks run again. After three fixes, it comes back to you.</p>
+                </div>
+                <figure class="shot strip-shot">
+                    <img src="img/v3-stage-graph.png" alt="A multi-thread's stage graph at its final gate: Plan, Build with a Fix 1 card under it, Test and Learn side by side, and Review are done, and Approve and Send back wait after Review." width="2561" height="510" loading="lazy">
+                </figure>
+            </section>
+
+            <section class="feature narrow" aria-labelledby="brain">
                 <div>
-                    <h2 id="agents">Agents with roles that know your estate</h2>
-                    <p>Start a session on a project as a Builder, Architect, Reviewer, Operator or Debugger. Each role has its own limits, and every agent can read the map.</p>
-                    <p>Works with Claude Code through your own Claude login, and with Kiro CLI, Gemini CLI and Codex if you have them. Import your Claude Code and claude.ai chats.</p>
-                    <p>Manual first, AI on demand: every feature works with AI off.</p>
+                    <h2 id="brain">Opsynth Brain</h2>
+                    <p>Threads share the app's own memory: decisions, facts, conventions, findings and handoffs, each tied to the files or commits it came from, and marked stale when they change.</p>
+                    <p>It stays on your computer. See, edit and delete every entry in Settings → Your data.</p>
                 </div>
             </section>
 
@@ -63,7 +97,11 @@
                 </div>
             </section>
 
-            <section class="strip" aria-label="Price and privacy">
+            <section class="strip" aria-label="AI, price and privacy">
+                <div class="card">
+                    <h3>Native first, AI where it counts</h3>
+                    <p>Everything but threads works with AI off, so your agent's usage goes on real work.</p>
+                </div>
                 <div class="card">
                     <h3>Free while in beta</h3>
                     <p>Free to use, for personal use and for work. No account to create.</p>

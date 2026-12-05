@@ -116,9 +116,16 @@ code { font-size: 0.9em; background: var(--accent-soft); border-radius: 6px; pad
 @media (min-width: 820px) {
     .feature.with-shot { grid-template-columns: 2fr 3fr; }
 }
+.types { list-style: none; margin: 0 0 14px; padding: 0; color: var(--muted); }
+.types li { margin-bottom: 8px; }
+.types strong { color: var(--text); }
+/* The stage graph is cropped to a strip: its figure takes the image's own shape. */
+.shot.strip-shot { aspect-ratio: 2561 / 510; }
+.shots { display: grid; gap: 16px; }
+@media (min-width: 680px) { .shots { grid-template-columns: 1fr 1fr; } }
 
 .strip { display: grid; gap: 16px; margin-top: 72px; }
-@media (min-width: 680px) { .strip { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 820px) { .strip { grid-template-columns: repeat(3, 1fr); } }
 .card {
     background: var(--card);
     border: 1px solid var(--line);
